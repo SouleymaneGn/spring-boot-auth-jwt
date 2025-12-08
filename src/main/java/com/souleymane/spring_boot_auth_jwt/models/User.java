@@ -1,9 +1,9 @@
 package com.souleymane.spring_boot_auth_jwt.models;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -12,8 +12,11 @@ import java.util.Date;
 import java.util.List;
 
 @Entity
+@Builder
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -43,8 +46,13 @@ public class User implements UserDetails {
     }
 
     @Override
+    public @Nullable String getPassword() {
+        return password;
+    }
+
+    @Override
     public String getUsername() {
-        return "";
+        return email;
     }
 
     @Override
@@ -66,4 +74,5 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
 }
